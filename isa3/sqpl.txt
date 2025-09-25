@@ -1,0 +1,20 @@
+create database  football_quiz
+
+-- Users table (for login)
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) UNIQUE,
+    password VARCHAR(255)
+);
+
+-- Quiz results table
+CREATE TABLE results (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT,
+    score INT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+-- Add a sample user (username: test, password: 1234)
+INSERT INTO users (username, password) VALUES ('test', MD5('1234'));
